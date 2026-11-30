@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英語タイピング練習アプリ「Own Document Typing」を作りました — Blog | Taiga Mizukami</title>
+<meta name="description" content="自分のドキュメント（発表原稿の英訳など）を読み込んでタイピング練習できるWebアプリ「Own Document Typing」を作りました。研究室のメンバーと、分野の英語のアウトプット練習に使います。">
+<style>
+:root{--main:#156082;--dark:#0b2f3f;--accent:#f2a541;--bg:#f7f9fa;--text:#1d2a30;--muted:#5b6b72}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--text);background:var(--bg);line-height:1.9}
+a{color:var(--main)}.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:36px 20px 8px}header .wrap{padding:0}
+h1{color:var(--dark);font-size:1.9rem;line-height:1.4}h2{color:var(--dark);font-size:1.25rem;border-left:5px solid var(--main);padding-left:10px;margin:1.6em 0 .6em}.date{font-weight:800;color:var(--main)}
+article{background:#fff;border:1px solid #e3eaec;border-radius:14px;padding:26px;margin:10px 0 30px}
+img{max-width:100%;border-radius:10px}
+figure{margin:1.2em 0}figcaption{color:var(--muted);font-size:.85rem;text-align:center;margin-top:6px}
+.pair{display:flex;gap:14px;margin:1.2em 0;align-items:flex-start}
+.pair figure{flex:1;margin:0;min-width:0}
+.pair .arrow{align-self:center;color:var(--main);font-weight:800;font-size:1.3rem}
+table{border-collapse:collapse;width:100%;margin:1em 0}th,td{border:1px solid #d8e2e6;padding:8px 12px;text-align:left}th{background:#eef4f6;color:var(--dark);white-space:nowrap}
+.related{background:#eef4f6;border-radius:10px;padding:14px 20px;margin:1.6em 0 .4em}.related p{margin:.3em 0;font-weight:800;color:var(--dark)}.related ul{margin:.3em 0 .6em;padding-left:1.2em}
+footer{background:var(--dark);color:#dce8ec;padding:26px 20px}footer a{color:#fff}
+.card,article{animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.site{background:linear-gradient(135deg,var(--dark),var(--main));color:#fff;padding:16px 20px}.site .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:0}
+.brand a{color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem}.brand span{background:var(--accent);color:#402a04;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:800;margin-left:8px}
+.hnav a{color:#dce8ec;text-decoration:none;margin-left:16px;font-size:.92rem}.hnav a:hover{color:#fff;text-decoration:underline}
+.crumb{margin:26px 0 4px}
+.fgrid{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}.fname{font-weight:800;color:#fff;margin:.2em 0}.fmut{color:#b9cdd4;font-size:.9rem;margin:.2em 0}.fcopy{border-top:1px solid rgba(255,255,255,.18);margin-top:18px;padding-top:12px;font-size:.85rem;color:#b9cdd4}
+.hnav a i{font-style:normal;color:#f2a541;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;margin-right:5px}
+header.site{position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(11,47,63,.18)}.hnav a{border-bottom:3px solid transparent;padding-bottom:2px}.hnav a.cur{border-color:#f2a541;color:#fff}.hnav a:hover{border-color:#f2a541}
+</style>
+<!-- SEO -->
+<link rel="canonical" href="https://mizukamitaiga.github.io/blog/2026-11-30-own-document-typing.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Taiga Mizukami">
+<meta property="og:type" content="article">
+<meta property="og:title" content="英語タイピング練習アプリ「Own Document Typing」を作りました — 水上大河 Blog">
+<meta property="og:description" content="自分のドキュメント（発表原稿の英訳など）を読み込んでタイピング練習できるWebアプリ「Own Document Typing」を作りました。研究室のメンバーと、分野の英語のアウトプット練習に使います。">
+<meta property="og:url" content="https://mizukamitaiga.github.io/blog/2026-11-30-own-document-typing.html">
+<meta property="article:published_time" content="2026-11-30T00:00:00+09:00">
+<meta property="article:author" content="Taiga Mizukami">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"英語タイピング練習アプリ「Own Document Typing」を作りました","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"水上大河","url":"https://mizukamitaiga.github.io/"},"mainEntityOfPage":"https://mizukamitaiga.github.io/blog/2026-11-30-own-document-typing.html"}</script>
+<!-- /SEO -->
+</head>
+<body>
+<header class="site" id="top"><div class="wrap"><div class="brand"><a href="../">Taiga Mizukami</a><span>Blog</span></div><nav class="hnav"><a href="../"><i>01</i>トップ</a><a class="cur" href="./"><i>02</i>ブログ一覧</a><a href="../#research"><i>03</i>Research</a><a href="../#projects"><i>04</i>Projects</a></nav></div></header>
+<div class="wrap"><p class="crumb"><a href="./">← ブログ一覧へ</a></p><div class="date">2026-11-30</div><h1>英語タイピング練習アプリ「Own Document Typing」を作りました</h1></div>
+<main class="wrap"><article>
+<p>国際会議で発表するような英語は、読めるだけでは足りなくて、自分で書いて・口に出して使えるようになっておきたいところです。そこで、自分のドキュメント（発表原稿の英訳など）を読み込んで、その文章でタイピング練習ができるWebアプリ「Own Document Typing」を作りました。研究室のメンバーと一緒に使う想定です。</p>
+<h2>経緯：練習素材は「自分の文章」がいい</h2>
+<p>タイピング練習の素材は、一般的な例文集よりも、自分が実際に発表で使う文章のほうが身につくはずです。言い回しごと覚えてしまえば、そのまま発表の書き出しや質疑の準備にもなります。</p>
+<p>以前作ったタイピングゲーム「<a href="./2026-11-16-typing-game.html">かがみんタイピング対決</a>」は対戦形式でしたが、今回は勝負の形式を変えて、自分の文書で練習して最終スコアを競う形にしました。</p>
+<h2>作ったもの</h2>
+<p>Google Apps Script で作ったWebアプリです。ユーザIDとパスワードでログインし、ドキュメントを追加すると Google ドライブにユーザ別のフォルダで保存されます。ドキュメントは全員分が共有され、誰の文書でも練習できます。</p>
+<p>ドキュメントの形式は「1行目がタイトル、2行目以降は1文ごとに改行」という決まった形にしています。手元の原稿をこの形に整えるためのプロンプト（ChatGPT や Claude に貼る用）も、追加画面に用意しました。1文は20語を目安に区切るルールです。</p>
+<h2>練習の流れと工夫</h2>
+<p>文書を選ぶと、ランダムに最大10文が出題されます。正しく打たないと先に進まない形式で、スペースとピリオドは自動で進みます。文を打ち終わるとタイマーが止まり、Enterキーで次の文に進みます。</p>
+<p>音声の工夫も入れました。出題文の日本語訳が英文の上に表示され、まず日本語で読み上げられます（この間はタイマーが止まります）。そのあと英語は、次に打つ単語を読み上げるガイド形式で、前置詞や冠詞は次の単語までまとめて読みます。英文の表示も同じ「言い回し（チャンク）」の単位で色分けしていて、今打っているチャンクが濃く表示されます。文を打ち終わると全文が読み上げられます。英語の読み上げ速度は0.5〜1.5倍速の範囲で変更でき、プレイ中でも切り替えられます。</p>
+<p>結果画面では、スコア（WPM × 正確率 × 10）のほか、打鍵数やミス数、苦手キー、ミスした文の振り返りが見られます。スコアは記録されて、ユーザ別のベストスコアでランキング表示されます。</p>
+<h2>これから</h2>
+<p>まずは研究室のメンバーに使ってもらって、実際の発表原稿で練習してみます。言い回しを覚えやすくする工夫（英文を隠して思い出して打つモードなど）も、今後足していきたいところです。</p>
+<table>
+<tr><th>アプリ名</th><td>Own Document Typing</td></tr>
+<tr><th>仕組み</th><td>Google Apps Script、ドキュメントは Google ドライブに保存</td></tr>
+<tr><th>対象</th><td>研究室メンバー（ログインが必要）</td></tr>
+</table>
+<div class="related"><p>関連リンク</p><ul>
+<li><a href="https://script.google.com/macros/s/AKfycbyOHYSiTWtOGmYCpkF5yoBM4oVdhHsajjL8sn4x-5uGjzu3-s7cUVy2_gs_nriRS1xU/exec" target="_blank" rel="noopener">Own Document Typing（アプリを開く）</a></li>
+<li><a href="./2026-11-16-typing-game.html">タイピングゲーム「かがみんタイピング対決」を公開しました</a></li>
+<li><a href="./">ブログ一覧へ</a></li>
+</ul></div>
+</article></main>
+<footer><div class="wrap"><div class="fgrid"><div><p class="fname">Taiga Mizukami — Blog</p><p class="fmut">研究と制作の近況を、公開できる範囲で書いています。</p></div><div><p class="fname">Links</p><p><a href="../">トップ</a>　<a href="./">ブログ一覧</a>　<a href="https://github.com/MizukamiTaiga" target="_blank" rel="noopener">GitHub</a></p></div></div><p class="fcopy">訪問回数 <img src="https://hits.sh/mizukamitaiga.github.io.svg?style=flat-square&label=Visitors&color=156082" alt="訪問回数カウンター" style="vertical-align:middle;border-radius:4px"></p><p class="fcopy">© 2026 Taiga Mizukami. Built with GitHub Pages.　<a href="#top">↑ ページ上部へ</a></p></div></footer>
+</body>
+</html>
