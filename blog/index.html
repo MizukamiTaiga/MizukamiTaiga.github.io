@@ -34,6 +34,15 @@ header.site{position:static}
 .thumb{width:168px;height:168px;object-fit:cover;border-radius:10px}
 .card-body{flex:1;min-width:0}
 @media (max-width:560px){.card{gap:12px}.thumb{width:112px;height:112px}}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.toolbar input[type="search"]{flex:1;min-width:200px;padding:10px 12px;border:1px solid #c9d6db;border-radius:10px;font-size:1rem;background:#fff;color:var(--text)}
+.toolbar select{padding:10px;border:1px solid #c9d6db;border-radius:10px;font-size:1rem;background:#fff;color:var(--text)}
+.tagbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.tagbar button{border:1px solid #c9d6db;background:#eef4f6;color:var(--dark);border-radius:999px;padding:4px 14px;font-size:.85rem;cursor:pointer}
+.tagbar button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.tags{margin-top:.55em;display:flex;gap:6px;flex-wrap:wrap}
+.tags .tag{border:1px solid #c9d6db;background:#eef4f6;color:var(--dark);border-radius:999px;padding:2px 11px;font-size:.8rem;cursor:pointer}
+.tags .tag:hover{background:#dde9ed}
 </style>
 <!-- SEO -->
 <link rel="canonical" href="https://mizukamitaiga.github.io/blog/">
@@ -50,88 +59,159 @@ header.site{position:static}
 <body>
 <header class="site" id="top" style="padding:34px 20px 26px"><div class="wrap" style="display:block"><div class="brand"><a href="../">Taiga Mizukami</a><span>Blog</span></div><h1 style="color:#fff;margin:.35em 0 .15em">Blog</h1><p style="margin:.2em 0;color:#dce8ec">研究と制作の近況を、公開できる範囲で書いていきます。</p></div></header><nav class="blognav"><div class="wrap"><a href="../"><i>01</i>トップ</a><a href="../#research"><i>02</i>Research</a><a href="../#projects"><i>03</i>Projects</a><a href="https://github.com/MizukamiTaiga" target="_blank" rel="noopener"><i>04</i>GitHub</a></div></nav>
 <main class="wrap">
-<article class="card">
+<div class="toolbar">
+<input type="search" id="q" placeholder="タイトル・概要・タグで検索">
+<select id="sort"><option value="new">新しい順</option><option value="old">古い順</option></select>
+</div>
+<div class="tagbar" id="tagbar"></div>
+<article class="card" data-date="2026-12-04" data-tags="学会 研究">
 <a class="thumb-link" href="2026-12-04-view2026.html"><img class="thumb" src="../assets/view2026-poster.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-12-04</div>
 <h2 style="margin:.2em 0"><a href="2026-12-04-view2026.html">ViEW2026に参加しました</a></h2>
 <p>パシフィコ横浜で開催されたViEW2026で、初めての学会発表（ポスター発表）を行いました。帰りには横浜ランドマークプラザの常設ミュージアムシアター「null²ⁿ」にも寄りました。</p>
+<div class="tags"><span class="tag" data-tag="学会">学会</span><span class="tag" data-tag="研究">研究</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-30" data-tags="制作 アプリ 英語">
 <a class="thumb-link" href="2026-11-30-own-document-typing.html"><img class="thumb" src="../assets/own-document-typing-thumb.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-30</div>
 <h2 style="margin:.2em 0"><a href="2026-11-30-own-document-typing.html">英語タイピング練習アプリ「Own Document Typing」を作りました</a></h2>
 <p>自分のドキュメント（発表原稿の英訳など）を読み込んでタイピング練習できるWebアプリを作りました。研究室のメンバーと、分野の英語のアウトプット練習に使います。</p>
+<div class="tags"><span class="tag" data-tag="制作">制作</span><span class="tag" data-tag="アプリ">アプリ</span><span class="tag" data-tag="英語">英語</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-28" data-tags="制作 読書">
 <a class="thumb-link" href="2026-11-28-kobo-cover-frame.html"><img class="thumb" src="../assets/kobo-cover-front.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-28</div>
 <h2 style="margin:.2em 0"><a href="2026-11-28-kobo-cover-frame.html">Koboで電子書籍の表紙を飾る仕組みを作りました</a></h2>
 <p>電子書籍リーダー「Kobo Libra Colour」に、買った本の表紙を自動で切り替えて表示する仕組みを作りました。紙の本のように表紙を飾るための試みです。</p>
+<div class="tags"><span class="tag" data-tag="制作">制作</span><span class="tag" data-tag="読書">読書</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-24" data-tags="VFX 制作">
 <a class="thumb-link" href="2026-11-24-vfx-cheek-deform.html"><img class="thumb" src="../assets/vfx-wall-lean.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-24</div>
 <h2 style="margin:.2em 0"><a href="2026-11-24-vfx-cheek-deform.html">壁や鉄棒にもたれかかると、頬や髪が変形する表現を作りました</a></h2>
 <p>バーチャル観光VFXの進捗報告。壁に寄りかかる、鉄棒に頬を乗せるといった「接触」の場面で、頬や髪が変形する表現に取り組みました。</p>
+<div class="tags"><span class="tag" data-tag="VFX">VFX</span><span class="tag" data-tag="制作">制作</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-24" data-tags="イベント">
 <a class="thumb-link" href="2026-11-24-ntt-rd-forum.html"><img class="thumb" src="../assets/ntt-rd-forum-2026.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-24</div>
 <h2 style="margin:.2em 0"><a href="2026-11-24-ntt-rd-forum.html">NTT R&D FORUM 2026に参加しました</a></h2>
 <p>NTT武蔵野研究開発センタで開催された「NTT R&D FORUM 2026」に参加しました。今年のコンセプトは「Mehr Licht!（もっと光を！）」です。</p>
+<div class="tags"><span class="tag" data-tag="イベント">イベント</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-16" data-tags="制作 ゲーム">
 <a class="thumb-link" href="2026-11-16-typing-game.html"><img class="thumb" src="../assets/typing-game.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-16</div>
 <h2 style="margin:.2em 0"><a href="2026-11-16-typing-game.html">タイピングゲーム「かがみんタイピング対決」を公開しました</a></h2>
 <p>ブラウザで遊べるタイピング対決ゲームを公開しました。お題は全400種類、漢字＋ふりがな表示対応です。</p>
+<div class="tags"><span class="tag" data-tag="制作">制作</span><span class="tag" data-tag="ゲーム">ゲーム</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-13" data-tags="学会 研究">
 <a class="thumb-link" href="2026-11-13-sii2027-accepted.html"><img class="thumb" src="../assets/sii2027-kobe-icon.png" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-13</div>
 <h2 style="margin:.2em 0"><a href="2026-11-13-sii2027-accepted.html">SII 2027に採択されました</a></h2>
 <p>投稿していた研究が国際会議 SII 2027 に Late Breaking Report として採択されました。2027年1月に神戸でポスター発表をします。</p>
+<div class="tags"><span class="tag" data-tag="学会">学会</span><span class="tag" data-tag="研究">研究</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-13" data-tags="趣味">
 <a class="thumb-link" href="2026-11-13-gigan.html"><img class="thumb" src="../assets/gigan-close.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-13</div>
 <h2 style="margin:.2em 0"><a href="2026-11-13-gigan.html">一番くじでガイガンを引き当てた</a></h2>
 <p>一番くじで怪獣ガイガンのフィギュアを引き当てました。昭和ガイガンの造形を、特撮みたいな写真で紹介します。</p>
+<div class="tags"><span class="tag" data-tag="趣味">趣味</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-12" data-tags="VFX 制作">
 <a class="thumb-link" href="2026-11-12-vfx-first-image.html"><img class="thumb" src="../assets/vfx-first-image.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-12</div>
 <h2 style="margin:.2em 0"><a href="2026-11-12-vfx-first-image.html">バーチャル観光VFX、はじめの一枚</a></h2>
 <p>海辺の実写にキャラクター「巡」を合成した、バーチャル観光VFXプロジェクトの初期イメージを紹介します。</p>
+<div class="tags"><span class="tag" data-tag="VFX">VFX</span><span class="tag" data-tag="制作">制作</span></div>
 </div>
 </article>
-<article class="card">
+<article class="card" data-date="2026-11-12" data-tags="お知らせ">
 <a class="thumb-link" href="2026-11-12-hello.html"><img class="thumb" src="../assets/research-setup-road.jpg" alt=""></a>
 <div class="card-body">
 <div class="date">2026-11-12</div>
 <h2 style="margin:.2em 0"><a href="2026-11-12-hello.html">ホームページを開設しました</a></h2>
 <p>GitHub Pages で自分のホームページを開設しました。自己紹介と研究のこと、これから書いていくことについて。</p>
+<div class="tags"><span class="tag" data-tag="お知らせ">お知らせ</span></div>
 </div>
 </article>
+<p class="muted" id="empty" style="display:none">条件に合う記事がありません。</p>
 <p class="muted">新しい記事はこの一覧に上から追加されていきます。</p>
 </main>
 <footer><div class="wrap"><div class="fgrid"><div><p class="fname">Taiga Mizukami — Blog</p><p class="fmut">研究と制作の近況を、公開できる範囲で書いています。</p></div><div><p class="fname">Links</p><p><a href="../">トップ</a>　<a href="./">ブログ一覧</a>　<a href="https://github.com/MizukamiTaiga" target="_blank" rel="noopener">GitHub</a></p></div></div><p class="fcopy">訪問回数 <img src="https://hits.sh/mizukamitaiga.github.io.svg?style=flat-square&label=Visitors&color=156082" alt="訪問回数カウンター" style="vertical-align:middle;border-radius:4px"></p><p class="fcopy">© 2026 Taiga Mizukami. Built with GitHub Pages.　<a href="#top">↑ ページ上部へ</a></p></div></footer>
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.card'));
+  var tagbar = document.getElementById('tagbar');
+  var q = document.getElementById('q');
+  var sortSel = document.getElementById('sort');
+  var empty = document.getElementById('empty');
+  var main = document.querySelector('main.wrap');
+  var activeTag = '';
+  var tagSet = {};
+  cards.forEach(function(c){ (c.getAttribute('data-tags')||'').split(' ').forEach(function(t){ if(t) tagSet[t]=1; }); });
+  var tags = Object.keys(tagSet);
+  function mkBtn(label, val){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    if(val === activeTag) b.className = 'on';
+    b.addEventListener('click', function(){ activeTag = val; refresh(); });
+    return b;
+  }
+  function renderBar(){
+    tagbar.innerHTML = '';
+    tagbar.appendChild(mkBtn('\u3059\u3079\u3066',''));
+    tags.forEach(function(t){ tagbar.appendChild(mkBtn(t, t)); });
+  }
+  function refresh(){
+    renderBar();
+    var query = (q.value || '').trim().toLowerCase();
+    var sorted = cards.slice().sort(function(a, b){
+      var da = a.getAttribute('data-date'), db = b.getAttribute('data-date');
+      if(da === db) return 0;
+      return sortSel.value === 'new' ? (da < db ? 1 : -1) : (da > db ? 1 : -1);
+    });
+    var shown = 0;
+    sorted.forEach(function(c){
+      var tagOk = !activeTag || (c.getAttribute('data-tags')||'').split(' ').indexOf(activeTag) >= 0;
+      var qOk = !query || (c.textContent || '').toLowerCase().indexOf(query) >= 0;
+      var show = tagOk && qOk;
+      c.style.display = show ? '' : 'none';
+      if(show) shown++;
+      main.insertBefore(c, empty);
+    });
+    empty.style.display = shown ? 'none' : '';
+  }
+  q.addEventListener('input', refresh);
+  sortSel.addEventListener('change', refresh);
+  Array.prototype.forEach.call(document.querySelectorAll('.tags .tag'), function(el){
+    el.addEventListener('click', function(){
+      activeTag = el.getAttribute('data-tag');
+      refresh();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+  refresh();
+})();
+</script>
 </body>
 </html>
